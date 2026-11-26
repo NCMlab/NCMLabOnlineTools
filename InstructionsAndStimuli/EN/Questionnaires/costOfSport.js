@@ -443,7 +443,8 @@ in the final report -->
                 name: "nY",
                 title: "Years",
                 cellType: "text",
-                inputType: "number",
+                maskType: "numeric", 
+                maskSettings: {allowNegativeValues: false, precision: 1},
                 min: 0,
                 max: 99,
                 placeholder: "0",
@@ -501,20 +502,35 @@ in the final report -->
             visibleIf: "{SP_Class} = 3",
             isRequired: false
           },
+          // {
+          //   type: "comment",
+          //   isSuggested: SUGGEST_ALL_QUESTIONS,
+          //   name: "SP_Context_Ex",
+          //   title: "Please explain:",
+          //   visibleIf: "{SP_Context}= 4",
+          //   isRequired: false
+          // },
+          // {
+          //   type: "comment",
+          //   isSuggested: SUGGEST_ALL_QUESTIONS,
+          //   name: "SP_Level_Ex",
+          //   title: "Please explain:",
+          //   visibleIf: "{SP_Level}=5",
+          //   isRequired: false
+          // },
+          
           {
             type: "comment",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            name: "SP_Context_Ex",
-            title: "Please explain:",
-            visibleIf: "{SP_Context}= 4",
+            name: "SP_Position",
+            title: "What is your current player position in {CurrentSportName}?",
             isRequired: false
           },
           {
             type: "comment",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            name: "SP_Level_Ex",
-            title: "Please explain:",
-            visibleIf: "{SP_Level}=5",
+            name: "SP_HighestLevel",
+            title: "What is the highest level at which you have ever played in {CurrentSportName}?",
             isRequired: false
           },
           {
@@ -526,8 +542,9 @@ in the final report -->
             choices: [
               { "value": 1, "text": "No sports facility" },
               { "value": 2, "text": "A public facility (community sport complex run by the city)" },
-              { "value": 3, "text": "A private facility (owned by the club or a private person)" },
-              { "value": 4, "text": "Other" },
+              { "value": 3, "text": "A school/university facility"},
+              { "value": 4, "text": "A private facility (owned by the club or a private person)" },
+              { "value": 5, "text": "Other" },
             ]
           },
           {
@@ -535,14 +552,14 @@ in the final report -->
             isSuggested: SUGGEST_ALL_QUESTIONS,
             name: "SP_Fac_Ex",
             title: "Please explain:",
-            visibleIf: "{SP_Fac}= 4",
+            visibleIf: "{SP_Fac}= 5",
             isRequired: false
           },
           {
             name: "SP_Fac_PC",
             type: "text",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            title: "Can you provide the first 3 characters of the postal code or name of the city of the facility where you play/practice most frequently?",
+            title: "Can you provide the first 3 characters of the postal code or provide the full name of the city of the facility where you play/practice most frequently?",
             minLength: 3,
             isRequired: false
           },
@@ -562,11 +579,11 @@ in the final report -->
             isRequired: false,
             columns: [
               // can I get a lightgrey placeholder here instead of a default
-              { name: "SP_PR_1", title: "Sept–Dec \n (16 weeks)", cellType: "text", inputType: "number", min: 0, step:0.5, placeholder: '0'},
-              { name: "SP_PR_2", title: "Winter Holiday \n (2 weeks)", cellType: "text", inputType: "number", min: 0, step:0.5, placeholder: '0'},
-              { name: "SP_PR_3", title: "Jan–Mar \n (12 weeks)", cellType: "text", inputType: "number", min: 0, step:0.5, placeholder: '0'},
-              { name: "SP_PR_4", title: "Apr–Jun \n (13 weeks)", cellType: "text", inputType: "number", min: 0, step:0.5, placeholder: '0'},
-              { name: "SP_PR_5", title: "Jul–Aug \n  (9 weeks)", cellType: "text", inputType: "number", min: 0, step:0.5, placeholder: '0'}
+              { name: "SP_PR_1", title: "Sept–Dec \n (16 weeks)", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, min: 0, step:0.5, placeholder: '0'},
+              { name: "SP_PR_2", title: "Winter Holiday \n (2 weeks)", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, min: 0, step:0.5, placeholder: '0'},
+              { name: "SP_PR_3", title: "Jan–Mar \n (12 weeks)", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, min: 0, step:0.5, placeholder: '0'},
+              { name: "SP_PR_4", title: "Apr–Jun \n (13 weeks)", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, min: 0, step:0.5, placeholder: '0'},
+              { name: "SP_PR_5", title: "Jul–Aug \n  (9 weeks)", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, min: 0, step:0.5, placeholder: '0'}
             ],
             rows: [
               { value: "FREQ", text: "1. Number of practices per week" },
@@ -943,8 +960,8 @@ in the final report -->
                   },
                 ],
                 "rows": [
-                  { "text": "Additional private lessons, training or coaching", "name":"lesson_cost", "value": 'Coach' },
-                  { "text": "Clinics regarding your sport practice","value": 'Clinic' } 
+                  { "text": "Additional/private lessons, training or coaching?", "name":"lesson_cost", "value": 'Coach' },
+                  { "text": "Clinics regarding your sport practice?","value": 'Clinic' } 
                   
                 ],
                 "transposeData": false
@@ -1007,8 +1024,8 @@ in the final report -->
 // ***          // Make sure that only numbers can be entered and NO dashes in the numbers.
               // This prevents someone from entering 11-15
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "Describe items", cellType: "text", placeholder: "e.g., 6 t-shirts", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Total", title: "How much did you pay in total?", cellType: "text", inputType: "number", placeholder: "e.g., $120", width: "15%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "nY", title: "How many years of expected usage?", cellType: "text", inputType: "number", placeholder: "e.g., 2 years", min: 0, isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Total", title: "How much did you pay in total?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, placeholder: "e.g., $120", width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "nY", title: "How many years of expected usage?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, placeholder: "e.g., 2 years", min: 0, isRequired: false, width: "15%" },
               {
                 name: "$Y",
                 title: "Write-off / year (C$)",
@@ -1055,8 +1072,8 @@ in the final report -->
             showFooter: true,
             columns: [
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "Describe items", cellType: "text", placeholder: "e.g., specialized wheelchair", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Total", title: "How much did you pay in total?", cellType: "text", placeholder: "e.g., $5000",inputType: "number", width: "15%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "nY", title: "How many years of expected usage?", cellType: "text", placeholder: "e.g., 10 years", inputType: "number", isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Total", title: "How much did you pay in total?", cellType: "text", placeholder: "e.g., $5000",maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "nY", title: "How many years of expected usage?", cellType: "text", placeholder: "e.g., 10 years", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
                 name: "$Y",
                 title: "Write-off / year (C$)",
@@ -1097,8 +1114,8 @@ in the final report -->
             showFooter: true,
             columns: [
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "Describe items", cellType: "text", placeholder: "e.g., towel", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Total", title: "How much did you pay in total?", cellType: "text", inputType: "number", placeholder: "e.g., $40", width: "15%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "nY", title: "How many years of expected usage?", cellType: "text", inputType: "number", placeholder: "e.g., 5 years", isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Total", title: "How much did you pay in total?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, placeholder: "e.g., $40", width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "nY", title: "How many years of expected usage?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, placeholder: "e.g., 5 years", isRequired: false, width: "15%" },
               {
                 name: "$Y",
                 title: "Write-off / year (C$)",
@@ -1307,8 +1324,8 @@ in the final report -->
                   { "text": "Motorbike", "value": 'MotorB' },
                   { "text": "Family/Own Car", "value": 'Car' },
                   { "text": "Public Transportation", "value": 'Pub' },
-                  { "text": "Public Para Transportation", "value": 'Spec' },
-                  { "text": "Private Para Transportation", "value": 'PRIVATE-Spec' },
+                  { "text": "Public Para Transportation", "value": 'Public-Para' },
+                  { "text": "Private Para Transportation", "value": 'Private-Para' },
                   { "text": "Carpooling", "value": 'Carp' },
                   { "text": "Taxi/Private Bus", "value": 'Taxi' },
                   
@@ -1319,7 +1336,7 @@ in the final report -->
                 "validators": [
                   {
                     "type": "expression",
-                    "expression": "{TR_Pr.F&W.TR_Pr} + {TR_Pr.Bike.TR_Pr} + {TR_Pr.MotorB.TR_Pr} + {TR_Pr.Car.TR_Pr} + {TR_Pr.Pub.TR_Pr} + {TR_Pr.Carp.TR_Pr} + {TR_Pr.Taxi.TR_Pr} + {TR_Pr.Spec.TR_Pr} + {TR_Pr.Other.TR_Pr} == {SP_PR_Tot}",
+                    "expression": "{TR_Pr.F&W.TR_Pr} + {TR_Pr.Bike.TR_Pr} + {TR_Pr.MotorB.TR_Pr} + {TR_Pr.Car.TR_Pr} + {TR_Pr.Pub.TR_Pr} + {TR_Pr.Carp.TR_Pr} + {TR_Pr.Taxi.TR_Pr} + {TR_Pr.Public-Para.TR_Pr} + {TR_Pr.Private-Para.TR_Pr} + {TR_Pr.Other.TR_Pr} == {SP_PR_Tot}",
                     "text": "The total number of practices for all transportation modes must equal the total number of practices per year."
                   }
                 ]
@@ -1328,7 +1345,7 @@ in the final report -->
             type: "expression",
             name: "Practice_Transport_Count",
             title: "Estimated yearly carpooling transportation cost",
-            expression: "{TR_Pr.F&W.TR_Pr} + {TR_Pr.Bike.TR_Pr} + {TR_Pr.MotorB.TR_Pr} + {TR_Pr.Car.TR_Pr} + {TR_Pr.Pub.TR_Pr} + {TR_Pr.Carp.TR_Pr} + {TR_Pr.Taxi.TR_Pr} + {TR_Pr.Spec.TR_Pr} + {TR_Pr.Other.TR_Pr}",
+            expression: "{TR_Pr.F&W.TR_Pr} + {TR_Pr.Bike.TR_Pr} + {TR_Pr.MotorB.TR_Pr} + {TR_Pr.Car.TR_Pr} + {TR_Pr.Pub.TR_Pr} + {TR_Pr.Carp.TR_Pr} + {TR_Pr.Taxi.TR_Pr} + {TR_Pr.Public-Para.TR_Pr} + {TR_Pr.Private-Para.TR_Pr} + {TR_Pr.Other.TR_Pr}",
             visible: false,
           },
           {
@@ -1344,7 +1361,7 @@ in the final report -->
             name: "TR_Pr_km",
             type: "text",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            inputType: "number",
+            maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
             title: "If by Motorbike or Car, how many km one way per practice? (This program uses standard cost of 50 cents per km)",
             visibleIf: "{TR_Pr.Car.usage} = 1 || {TR_Pr.MotorB.usage} = 1", 
             minLength: 10,
@@ -1354,7 +1371,7 @@ in the final report -->
             name: "TR_Pr_Pub_$",
             type: "text",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            inputType: "number",
+            maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
             title: "If by Public Transportation, what is the one-way cost?",
             visibleIf: "{TR_Pr.Pub.usage} = 1",
             minLength: 10,
@@ -1364,7 +1381,7 @@ in the final report -->
             name: "TR_Pr_Carp_$",
             type: "text",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            inputType: "number",
+            maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
             title: "If Carpooling, what is the one-way cost?",
             visibleIf: "{TR_Pr.Carp.usage} = 1", 
             minLength: 10,
@@ -1374,28 +1391,38 @@ in the final report -->
             name: "TR_Pr_Taxi_$",
             type: "text",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            inputType: "number",
+            maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
             title: "If by Taxi/Private Bus, what is the one-way cost?",
             visibleIf: "{TR_Pr.Taxi.usage} = 1", 
             minLength: 10,
             isRequired: false
           },          
           {
-            name: "TR_Pr_Spec_$",
+            name: "TR_Pr_Public-Para_$",
             type: "text",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            inputType: "number",
-            title: "If by Special Transport, what is the one-way cost?",
-            visibleIf: "{TR_Pr.Spec.usage} = 1", 
+            maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
+            title: "If by Public ParaTransport, what is the one-way cost?",
+            visibleIf: "{TR_Pr.Public-Para.usage} = 1", 
             minLength: 10,
             isRequired: false
           },          
+          {
+            name: "TR_Pr_Private-Para_$",
+            type: "text",
+            isSuggested: SUGGEST_ALL_QUESTIONS,
+            maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
+            title: "If by Private ParaTransport, what is the one-way cost?",
+            visibleIf: "{TR_Pr.Private-Para.usage} = 1", 
+            minLength: 10,
+            isRequired: false
+          }, 
 
           {
             name: "TR_Pr_Other_$",
             type: "text",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            inputType: "number",
+            maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
             title: "If by Other, what is the one-way cost?",
             visibleIf: "{TR_Pr.Other.usage} = 1", 
             minLength: 10,
@@ -1458,12 +1485,21 @@ in the final report -->
             visible: false,
             precision: 2
           },
-
           {
             type: "expression",
-            name: "TR_Pr_Spec_$Y",
-            title: "Estimated yearly special transportation cost",
-            expression: "{TR_Pr.Spec.TR_Pr}*2*{TR_Pr_Spec_$}",
+            name: "TR_Pr_Public-Para_$Y",
+            title: "Estimated yearly public paratransportation cost",
+            expression: "{TR_Pr.Public-Para.TR_Pr}*2*{TR_Pr_Public-Para_$}",
+            displayStyle: "currency",
+            currency: "CAD",
+            visible: false,
+            precision: 2
+          },
+          {
+            type: "expression",
+            name: "TR_Pr_Private-Para_$Y",
+            title: "Estimated yearly private paratransportation cost",
+            expression: "{TR_Pr.Private-Para.TR_Pr}*2*{TR_Pr_Private-Para_$}",
             displayStyle: "currency",
             currency: "CAD",
             visible: false,
@@ -1521,7 +1557,7 @@ in the final report -->
             title: "Estimated yearly TOTAL transportation cost",
             expression: "{TR_Pr_MotorB_$Y} + {TR_Pr_Car_$Y} + " +
               "{TR_Pr_Pub_$Y} + {TR_Pr_Carp_$Y} + {TR_Pr_Taxi_$Y} + " + 
-              "{TR_Pr_Spec_$Y} + {TR_Pr_Other_$Y} + {TR_Parking.Park.TR_Pr_$Y}",
+              "{TR_Pr_Public-Para_$Y} + {TR_Pr_Private-Para_$Y} + {TR_Pr_Other_$Y} + {TR_Parking.Park.TR_Pr_$Y}",
             displayStyle: "currency",
             currency: "CAD",
             visible: false,
@@ -1829,7 +1865,7 @@ in the final report -->
             visibleIf: "{SP_Earn_YN} = 1",
             columns: [
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "If yes, describe source", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "How much per year?", cellType: "text", inputType: "number", isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "How much per year?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
                 name: "SP_Earnings_$Y",
                 title: "Amount / year (C$)",
@@ -1883,7 +1919,7 @@ in the final report -->
             visibleIf: "{SP_grant_YN} = 1",
             columns: [
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "If yes, describe source", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "How much per year?", cellType: "text", inputType: "number", isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "How much per year?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
                 name: "SP_Earnings_$Y",
                 title: "Amount / year (C$)",
@@ -1926,7 +1962,7 @@ in the final report -->
             columns: [
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "DescribeGoods", title: "Describe goods/services", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "From whom?", cellType: "text", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimate $ amount", cellType: "text", inputType: "number", isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimate $ amount", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
                 name: "SP_Earnings_$Y",
                 title: "Amount / year (C$)",
@@ -1969,7 +2005,7 @@ in the final report -->
               // Make this into a pull-down that they add to a list using the "Add source" button
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "DescribeGoods", title: "Describe goods/services", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
         
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimate $ amount per year", cellType: "text", inputType: "number", isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimate $ amount per year", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
                 name: "SP_Earnings_$Y",
                 title: "Amount / year (C$)",
@@ -2282,7 +2318,7 @@ in the final report -->
                 name: "nY",
                 title: "Years",
                 cellType: "text",
-                inputType: "number",
+                maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
                 min: 0,
                 max: 99,
                 placeholder: "0",
@@ -2336,7 +2372,7 @@ in the final report -->
                 name: "nY",
                 title: "Years",
                 cellType: "text",
-                inputType: "number",
+                maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1},
                 min: 0,
                 max: 99,
                 placeholder: "0",
