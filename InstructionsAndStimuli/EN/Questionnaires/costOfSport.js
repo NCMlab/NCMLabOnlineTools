@@ -405,7 +405,7 @@ in the final report -->
                 title: "Sport",
                 // cellType: "text",
                 cellType: "dropdown",                    
-                choices: [ {text: "Basketball", value: 1}],
+                choices: [ {text: "Wheelchair basketball", value: 1}],
                 showOtherItem: true,
                 isRequired: true,
                 width: "25%"
