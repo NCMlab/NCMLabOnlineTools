@@ -1940,7 +1940,7 @@ in the final report -->
             displayStyle: "currency",
             currency: "CAD",
             precision: 2,
-            visible: true
+            visible: false
           },
           // FINANICAL SUPPORT ========================================================
 
@@ -1992,7 +1992,7 @@ in the final report -->
             displayStyle: "currency",
             currency: "CAD",
             precision: 2,
-            visible: true
+            visible: false
           },
           
           // IN KIND SUPPORT (GOODS AND SERVICES) ========================================================
@@ -2045,7 +2045,7 @@ in the final report -->
             displayStyle: "currency",
             currency: "CAD",
             precision: 2,
-            visible: true
+            visible: false
           },
 
           // WOULD LIKE  ========================================================
@@ -2099,7 +2099,7 @@ in the final report -->
             displayStyle: "currency",
             currency: "CAD",
             precision: 2,
-            visible: true
+            visible: false
           },
 
         ]
