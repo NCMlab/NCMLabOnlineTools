@@ -208,7 +208,31 @@ const json = {
       displayStyle: "decimal",
       precision: 2,
       expression: "{SP_CC_ODWithout} + {SP_CC_ODWith} + {SP_CC_TWONIGHTS} + {SP_CC_Multiday} + {SP_CC_Vacations}"
-    }
+    },
+    {
+      type: "expression",
+      name: "DIRECT_SUPPORT",
+      title: "DIRECT_SUPPORT",
+      displayStyle: "decimal",
+      precision: 2,
+      expression: "{SP_Grants_$Y_Total}"
+    },
+    {
+      type: "expression",
+      name: "INKIND_SUPPORT",
+      title: "INKIND_SUPPORT",
+      displayStyle: "decimal",
+      precision: 2,
+      expression: "{SP_InKind_$Y_Total}"
+    },
+    {
+      type: "expression",
+      name: "WOULDLIKE_SUPPORT",
+      title: "WOULDLIKE_SUPPORT",
+      displayStyle: "decimal",
+      precision: 2,
+      expression: "{SP_WouldLike_$Y_Total}"
+    },
   ],
 
 
@@ -314,29 +338,31 @@ const json = {
 
 
 
-        
-        <div style="background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:28px; text-align:center;">
-          <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; font-size:16px; margin-bottom:10px;">
-          
-          
+            <div style="background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:28px; margin-top:28px; text-align:center;">
 
-          
+            <div style="font-size:20px; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">
+                TITLE PLACEHOLDER
+            </div>
+
+
+            <div style="display:block; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; font-size:16px; margin-bottom:10px;">
             <div style="font-size:14px;">
               <div style="display:flex; justify-content:space-between; margin:4px 0;">
                 <span>Annual Direct financial support ($/yr)</span>
-                <strong>{XXX}</strong>
+                <strong>{DIRECT_SUPPORT}</strong>
               </div>
               <div style="display:flex; justify-content:space-between; margin:4px 0;">
                 <span>Annual Goods and services received (estimated $/yr)</span>
-                <strong>{XXX}</strong>
+                <strong>{INKIND_SUPPORT}</strong>
               </div>
               <div style="display:flex; justify-content:space-between; margin:4px 0;">
-                <span>Annual Goods and services would have liked but could not afford (estimated $/yr)</span>
-                <strong>{XXX}</strong>
+                <span>Annual Goods and services would have liked, but could not afford (estimated $/yr)</span>
+                <strong>{WOULDLIKE_SUPPORT}</strong>
               </div>
             </div>
           </div>
         </div>
+
         <p style="margin-top:24px; font-size:13px; color:#777; text-align:center;">
           Thank you for completing the questionnaire. Your responses have been recorded.
         </p>
@@ -1865,6 +1891,7 @@ in the final report -->
         title: "Section II.7: Sports Releated-Income, Support, and Unmet Needs",
         // description: "Related to THIS (Para)Sport Participation"
         elements: [
+          // EARNINGS ========================================================
           {
             type: "radiogroup",
             isSuggested: SUGGEST_ALL_QUESTIONS,
@@ -1900,24 +1927,22 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
           },
-
-          
           {
             type: "expression",
             name: "SP_Earnings_$Y_Total",
-            title: "Sub-total (a): Total write-off per year (all apparel items)",
+            title: "",
             expression: "{SP_Earnings-total.SP_Earnings_$Y}",
             displayStyle: "currency",
             currency: "CAD",
             precision: 2,
-            visible: false
+            visible: true
           },
-          
+          // FINANICAL SUPPORT ========================================================
 
            {
             type: "radiogroup",
@@ -1954,13 +1979,23 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
           },
-
-
+          {
+            type: "expression",
+            name: "SP_Grants_$Y_Total",
+            title: "",
+            expression: "{SP_Grants-total.SP_Grants_$Y}",
+            displayStyle: "currency",
+            currency: "CAD",
+            precision: 2,
+            visible: true
+          },
+          
+          // IN KIND SUPPORT (GOODS AND SERVICES) ========================================================
            {
             type: "radiogroup",
             isSuggested: SUGGEST_ALL_QUESTIONS,
@@ -1997,13 +2032,24 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
           },
+          {
+            type: "expression",
+            name: "SP_InKind_$Y_Total",
+            title: "",
+            expression: "{SP_InKind-total.SP_InKind_$Y}",
+            displayStyle: "currency",
+            currency: "CAD",
+            precision: 2,
+            visible: true
+          },
 
-  {
+          // WOULD LIKE  ========================================================
+          {
             type: "radiogroup",
             isSuggested: SUGGEST_ALL_QUESTIONS,
             name: "SP_WouldLike_YN",
@@ -2040,10 +2086,20 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
+          },
+          {
+            type: "expression",
+            name: "SP_WouldLike_$Y_Total",
+            title: "",
+            expression: "{SP_WouldLike-total.SP_WouldLike_$Y}",
+            displayStyle: "currency",
+            currency: "CAD",
+            precision: 2,
+            visible: true
           },
 
         ]

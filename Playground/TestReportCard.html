@@ -1,0 +1,150 @@
+<html>
+    <body>
+<div id="costReport" style="font-family: Arial, sans-serif; background:#f7f7fb; min-height:100vh; padding:30px 10px;">
+      <div style="max-width: 960px; margin:0 auto;">
+
+        <!-- Title / intro -->
+        <div style="background:white; border-radius:12px; padding:20px 24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:24px;">
+          <h2 style="margin:0 0 8px 0; font-size:28px;">Your sport profile for {SPORTNAME}</h2>
+          <p style="margin:0; font-size:14px; color:#555;">
+          You participated in <strong>{TOTAL_PRACTICES}</strong> practices and <strong>{TOTAL_COMPETITIONS}</strong> competitions over the past year.
+          </p>
+        </div>
+        
+        <div style="background:white; border-radius:12px; padding:20px 24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:24px;">
+          <h2 style="margin:0 0 8px 0; font-size:28px;">Results: Annual Cost of Sports</h2>
+          <p style="margin:0; font-size:14px; color:#555;">
+          <div><span>At the start of this survey you estimated your annual costs of participating in </span><strong>{SPORTNAME}</strong></div> 
+          to be around <strong>{ExpectedCosts}</strong>. Below is a summary of your actual costs and earnings related to your sport.
+          </p>
+        </div>
+
+        <!-- Direct / Indirect cards -->
+        <div style="display:flex; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+
+          <!-- Direct costs -->
+          <div style="flex:1 1 280px; background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+            <h3 style="margin:0 0 10px 0; font-size:18px;">Direct costs / YEAR</h3>
+            <div style="font-size:14px;">
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Membership & entrance fees</span>
+                <strong>{MEMB_ENTR}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Apparel & equipment</span>
+                <strong>{APP_EQUIP}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Coaching</span>
+                <strong>{COACHING}</strong>
+              </div>
+            </div>
+            <hr style="margin:10px 0;">
+            <div style="display:flex; justify-content:space-between; font-size:15px;">
+              <span><strong>Total direct costs</strong></span>
+              <span style="font-weight:bold; color:#0052cc;">{TOTAL_DIRECT_COSTS}</span>
+            </div>
+          </div>
+
+          <!-- Indirect costs -->
+          <div style="flex:1 1 280px; background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+            <h3 style="margin:0 0 10px 0; font-size:18px;">Indirect costs / YEAR</h3>
+            <div style="font-size:14px;">
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Travel costs</span>
+                <strong>{TRAVEL}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Social costs</span>
+                <strong>{SOCIAL}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Other indirect costs</span>
+                <strong>{OTHER_ID}</strong>
+              </div>
+            </div>
+            <hr style="margin:10px 0;">
+            <div style="display:flex; justify-content:space-between; font-size:15px;">
+              <span><strong>Total indirect costs</strong></span>
+              <span style="font-weight:bold; color:#14833b;">{TOTAL_INDIRECT}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Earnings + equation -->
+        <div style="background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:28px; text-align:center;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; font-size:16px; margin-bottom:10px;">
+            <span><strong>Direct costs</strong> = {TOTAL_DIRECT_COSTS}</span>
+            <span style="font-size:22px;">+</span>
+            <span><strong>Indirect costs</strong> = {TOTAL_INDIRECT}</span>
+            <span style="font-size:22px;">−</span>
+            <span><strong>Sport Earnings</strong> = {EARNINGS}</span>
+          </div>
+          <div style="font-size:14px; color:#666;">
+            This formula is used to calculate your final total cost per year.
+          </div>
+        </div>
+
+        <!-- Final total card -->
+        <div style="background:#ffffff; border-radius:14px; padding:24px 28px; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:center;">
+          <div style="font-size:20px; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">
+            Total costs / year
+          </div>
+          <div style="font-size:32px; font-weight:700; color:#001e6b;">
+            {TOTAL_COSTS_Y}
+          </div>
+        </div>
+
+
+
+        
+        <div style="background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:28px; margin-top:28px; text-align:center;">
+
+            <div style="font-size:20px; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">
+                TITLE PLACEHOLDER
+            </div>
+
+
+            <div style="display:block; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; font-size:16px; margin-bottom:10px;">
+            <div style="font-size:14px;">
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Annual Direct financial support ($/yr)</span>
+                <strong>{XXX}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Annual Goods and services received (estimated $/yr)</span>
+                <strong>{XXX}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Annual Goods and services would have liked, but could not afford (estimated $/yr)</span>
+                <strong>{XXX}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:24px; font-size:13px; color:#777; text-align:center;">
+          Thank you for completing the questionnaire. Your responses have been recorded.
+        </p>
+<!-- ADD additional lines about inkind and for grants subsidaries 
+THESE values do not enter into any other calculations. They are just used for informational purposes
+in the final report -->
+
+        <!-- Extra information shown only in the PDF (placeholder: fill in later) -->
+        <div class="pdf-only" style="display:none; background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-top:24px;">
+          <h3 style="margin:0 0 10px 0; font-size:18px;">Additional information</h3>
+          <p style="margin:0; font-size:14px; color:#555;">[Placeholder: additional PDF content goes here.]</p>
+        </div>
+
+        <!-- Download button (not included in the PDF) -->
+        <div class="no-pdf" style="text-align:center; margin-top:20px;">
+          <button type="button" onclick="downloadCostReport()" style="background:#001e6b; color:white; border:none; border-radius:8px; padding:12px 24px; font-size:16px; cursor:pointer;">
+            Download PDF
+          </button>
+        </div>
+
+      </div>
+    </div>
+  
+            
+    </body>
+</html>
