@@ -80,7 +80,7 @@
 //         and shows the "Proceed with unanswered question" button (normal use).
 // false = no isSuggested warnings at all, so you can click through pages for testing.
 // (isRequired questions are not affected. Sport_Curr2 and Sport_Past are not flagged.)
-var SUGGEST_ALL_QUESTIONS = true;
+var SUGGEST_ALL_QUESTIONS = false;
 
 var title = "Demographic Questionnaire "
 var shortTitle = 'Cost Of Sports'
@@ -208,7 +208,31 @@ const json = {
       displayStyle: "decimal",
       precision: 2,
       expression: "{SP_CC_ODWithout} + {SP_CC_ODWith} + {SP_CC_TWONIGHTS} + {SP_CC_Multiday} + {SP_CC_Vacations}"
-    }
+    },
+    {
+      type: "expression",
+      name: "DIRECT_SUPPORT",
+      title: "DIRECT_SUPPORT",
+      displayStyle: "decimal",
+      precision: 2,
+      expression: "{SP_Grants_$Y_Total}"
+    },
+    {
+      type: "expression",
+      name: "INKIND_SUPPORT",
+      title: "INKIND_SUPPORT",
+      displayStyle: "decimal",
+      precision: 2,
+      expression: "{SP_InKind_$Y_Total}"
+    },
+    {
+      type: "expression",
+      name: "WOULDLIKE_SUPPORT",
+      title: "WOULDLIKE_SUPPORT",
+      displayStyle: "decimal",
+      precision: 2,
+      expression: "{SP_WouldLike_$Y_Total}"
+    },
   ],
 
 
@@ -221,24 +245,23 @@ const json = {
       <div style="max-width: 960px; margin:0 auto;">
 
         <!-- Title / intro -->
-        <div style="background:white; border-radius:12px; padding:20px 24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:24px;">
+        <div style="background:white; border-radius:12px; padding:20px 24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:14px;">
           <h2 style="margin:0 0 8px 0; font-size:28px;">Your sport profile for {SPORTNAME}</h2>
           <p style="margin:0; font-size:14px; color:#555;">
           You participated in <strong>{TOTAL_PRACTICES}</strong> practices and <strong>{TOTAL_COMPETITIONS}</strong> competitions over the past year.
           </p>
         </div>
         
-        <div style="background:white; border-radius:12px; padding:20px 24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:24px;">
+        <div style="background:white; border-radius:12px; padding:20px 24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:14px;">
           <h2 style="margin:0 0 8px 0; font-size:28px;">Results: Annual Cost of Sports</h2>
           <p style="margin:0; font-size:14px; color:#555;">
           <div><span>At the start of this survey you estimated your annual costs of participating in </span><strong>{SPORTNAME}</strong></div> 
-          to be around <strong>{ExpectedCosts}</strong>. 
-            Below is a summary of your actual costs and earnings related to your sport.
+          to be around <strong>{ExpectedCosts}</strong>. Below is a summary of your actual costs and earnings related to your sport.
           </p>
         </div>
 
         <!-- Direct / Indirect cards -->
-        <div style="display:flex; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+        <div style="display:flex; flex-wrap:wrap; gap:20px; margin-bottom:14px;">
 
           <!-- Direct costs -->
           <div style="flex:1 1 280px; background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
@@ -290,7 +313,7 @@ const json = {
         </div>
 
         <!-- Earnings + equation -->
-        <div style="background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:28px; text-align:center;">
+        <div style="background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:14px; text-align:center;">
           <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; font-size:16px; margin-bottom:10px;">
             <span><strong>Direct costs</strong> = {TOTAL_DIRECT_COSTS}</span>
             <span style="font-size:22px;">+</span>
@@ -310,6 +333,33 @@ const json = {
           </div>
           <div style="font-size:32px; font-weight:700; color:#001e6b;">
             {TOTAL_COSTS_Y}
+          </div>
+        </div>
+
+
+
+            <div style="background:white; border-radius:12px; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:14px; margin-top:14px; text-align:center;">
+
+            <div style="font-size:20px; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">
+                TITLE PLACEHOLDER
+            </div>
+
+
+            <div style="display:block; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; font-size:16px; margin-bottom:10px;">
+            <div style="font-size:14px;">
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Annual Direct financial support ($/yr)</span>
+                <strong>{DIRECT_SUPPORT}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Annual Goods and services received (estimated $/yr)</span>
+                <strong>{INKIND_SUPPORT}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin:4px 0;">
+                <span>Annual Goods and services would have liked, but could not afford (estimated $/yr)</span>
+                <strong>{WOULDLIKE_SUPPORT}</strong>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1838,9 +1888,10 @@ in the final report -->
 
       {
         name: "CostActiveSportParticipation",
-        title: "Section II.7: Sports Releated-Income, Support and Unmet Needs",
+        title: "Section II.7: Sports Releated-Income, Support, and Unmet Needs",
         // description: "Related to THIS (Para)Sport Participation"
         elements: [
+          // EARNINGS ========================================================
           {
             type: "radiogroup",
             isSuggested: SUGGEST_ALL_QUESTIONS,
@@ -1876,30 +1927,28 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
           },
-
-          
           {
             type: "expression",
             name: "SP_Earnings_$Y_Total",
-            title: "Sub-total (a): Total write-off per year (all apparel items)",
+            title: "",
             expression: "{SP_Earnings-total.SP_Earnings_$Y}",
             displayStyle: "currency",
             currency: "CAD",
             precision: 2,
-            visible: false
+            visible: true
           },
-          
+          // FINANICAL SUPPORT ========================================================
 
            {
             type: "radiogroup",
             isSuggested: SUGGEST_ALL_QUESTIONS,
             name: "SP_grant_YN",
-            title: "Did you receive any direct financial support (e.g., grants or subsidies, waived fee, ...) related to {your sport}?",
+            title: "Did you receive any direct financial support (e.g., grants or subsidies, waived fee, ...) related to {CurrentSportName}?",
             choices: [{"value": 1, "text": "Yes"}, {"value": 0, "text": "No"}],
             colCount: 2,
             showOtherItem: false,
@@ -1908,7 +1957,7 @@ in the final report -->
           {
             type: "matrixdynamic",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            name: "SP_Earnings",
+            name: "SP_Grants",
             title: "If yes, describe",
             titleLocation: "hidden",
             addRowText: "➕ Add source",
@@ -1918,10 +1967,10 @@ in the final report -->
             showFooter: true,
             visibleIf: "{SP_grant_YN} = 1",
             columns: [
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "If yes, describe source", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "How much per year?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "If yes, describe the source", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimated $ amount/yr?", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
-                name: "SP_Earnings_$Y",
+                name: "SP_Grants_$Y",
                 title: "Amount / year (C$)",
                 cellType: "expression",
                 expression: "{row.$Y}",
@@ -1930,13 +1979,23 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
           },
-
-
+          {
+            type: "expression",
+            name: "SP_Grants_$Y_Total",
+            title: "",
+            expression: "{SP_Grants-total.SP_Grants_$Y}",
+            displayStyle: "currency",
+            currency: "CAD",
+            precision: 2,
+            visible: true
+          },
+          
+          // IN KIND SUPPORT (GOODS AND SERVICES) ========================================================
            {
             type: "radiogroup",
             isSuggested: SUGGEST_ALL_QUESTIONS,
@@ -1950,7 +2009,7 @@ in the final report -->
           {
             type: "matrixdynamic",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            name: "SP_Earnings",
+            name: "SP_InKind",
             title: "If yes, describe",
             titleLocation: "hidden",
             addRowText: "➕ Add source",
@@ -1960,11 +2019,11 @@ in the final report -->
             showFooter: true,
             visibleIf: "{SP_InKind_YN} = 1",
             columns: [
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "DescribeGoods", title: "Describe goods/services", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "DescribeGoods", title: "If yes, describe the goods/services", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
               { isSuggested: SUGGEST_ALL_QUESTIONS, name: "Describe", title: "From whom?", cellType: "text", isRequired: false, width: "35%" },
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimate $ amount", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimated $ amount/yr", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
-                name: "SP_Earnings_$Y",
+                name: "SP_InKind_$Y",
                 title: "Amount / year (C$)",
                 cellType: "expression",
                 expression: "{row.$Y}",
@@ -1973,16 +2032,27 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
           },
+          {
+            type: "expression",
+            name: "SP_InKind_$Y_Total",
+            title: "",
+            expression: "{SP_InKind-total.SP_InKind_$Y}",
+            displayStyle: "currency",
+            currency: "CAD",
+            precision: 2,
+            visible: true
+          },
 
-  {
+          // WOULD LIKE  ========================================================
+          {
             type: "radiogroup",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            name: "SP_InKind_YN",
+            name: "SP_WouldLike_YN",
             title: "Are there any goods or services you would have liked but could not afford?",
             choices: [{"value": 1, "text": "Yes"}, {"value": 0, "text": "No"}],
             colCount: 2,
@@ -1992,7 +2062,7 @@ in the final report -->
           {
             type: "matrixdynamic",
             isSuggested: SUGGEST_ALL_QUESTIONS,
-            name: "SP_Earnings",
+            name: "SP_WouldLike",
             title: "If yes, describe",
             titleLocation: "hidden",
             addRowText: "➕ Add source",
@@ -2000,14 +2070,14 @@ in the final report -->
             minRowCount: 1,
             rowCount: 0,
             showFooter: true,
-            visibleIf: "{SP_InKind_YN} = 1",
+            visibleIf: "{SP_WouldLike_YN} = 1",
             columns: [
               // Make this into a pull-down that they add to a list using the "Add source" button
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "DescribeGoods", title: "Describe goods/services", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "DescribeGoods", title: "If yes, describe the goods/services", cellType: "text", placeholder: "Describe source", isRequired: false, width: "35%" },
         
-              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimate $ amount per year", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
+              { isSuggested: SUGGEST_ALL_QUESTIONS, name: "$Y", title: "Estimated $ amount/year", cellType: "text", maskType: "numeric", maskSettings: {allowNegativeValues: false, precision: 1}, isRequired: false, width: "15%" },
               {
-                name: "SP_Earnings_$Y",
+                name: "SP_WouldLike_$Y",
                 title: "Amount / year (C$)",
                 cellType: "expression",
                 expression: "{row.$Y}",
@@ -2016,10 +2086,20 @@ in the final report -->
                 totalType: "sum",
                 totalDisplayStyle: "currency",
                 currencyDisplay: "code",
-                visible: true,
+                visible: false,
                 width: "15%"
               } 
             ],
+          },
+          {
+            type: "expression",
+            name: "SP_WouldLike_$Y_Total",
+            title: "",
+            expression: "{SP_WouldLike-total.SP_WouldLike_$Y}",
+            displayStyle: "currency",
+            currency: "CAD",
+            precision: 2,
+            visible: true
           },
 
         ]
@@ -2120,6 +2200,69 @@ in the final report -->
           "separateSpecialChoices": false
         },
 // *** INSERT QUESTIONS ABOUT ABILITY HERE.
+      
+// ** This section is removed and the question is moved to the demographics section
+// and started with a yes/no question
+
+           {
+            type: "radiogroup",
+            isSuggested: SUGGEST_ALL_QUESTIONS,
+            name: "SP_Disability_YN",
+            title: "Do you identify yourself as a person with a disability?",
+            choices: [{"value": 1, "text": "Yes"}, {"value": 0, "text": "No"}],
+            colCount: 2,
+            showOtherItem: false,
+            isRequired: false
+          },
+          {
+            type: "radiogroup",
+            isSuggested: SUGGEST_ALL_QUESTIONS,
+            title: "Timing of Impairment?",
+            name: "AB_Timing",
+            colCount: 2,
+            visibleIf: "{SP_Disability_YN} = 1",
+            choices: [
+// CAN THESE BE ALL IN ONE VERICAL LIST??              
+              {value: 1, text: 'Congenital'},
+              {value: 2, text: 'Acquired'},
+              // {value: 3, text: 'Able-Bodied'},
+              {value: 4, text: 'Prefer not to answer'}
+            ]
+          },
+          {
+            type: "checkbox",
+            isSuggested: SUGGEST_ALL_QUESTIONS,
+            title: "Classification of disabilities (check all that apply)?",
+            name: "AB_Class",
+            colCount: 2,
+            visibleIf: "{AB_Timing} = 1 || {AB_Timing} = 2",
+            choices: [
+              {value: 1, text: 'Mobility'},
+              {value: 2, text: 'Vision'},
+              {value: 3, text: 'Hearing'},
+              {value: 4, text: 'Cognitive function'},
+              {value: 5, text: 'Unknown'}
+            ]
+          },
+
+
+          {
+            type: "radiogroup",
+            isSuggested: SUGGEST_ALL_QUESTIONS,
+            name: "AB_Loi",
+            title: "How would you rate your ability to perform daily tasks?",
+            isRequired: false,
+            visibleIf: "{AB_Timing} = 1 || {AB_Timing} = 2",
+            choices: [
+              { "value": 1, "text": "1 - Total Assistance — Dependent, requires full help from others." },
+              { "value": 2, "text": "2 - Maximal Assistance — Needs 75% help to complete tasks." },
+              { "value": 3, "text": "3 - Moderate Assistance — Needs 50% help to complete tasks." },
+              { "value": 4, "text": "4 - Minimal Assistance — Needs 25% help to complete tasks." },
+              { "value": 5, "text": "5 - Supervision or Setup — Requires supervision or verbal cues." },
+              { "value": 6, "text": "6 - Modified Independance — Uses assistive devices but no help needed." },
+              { "value": 7, "text": "7 - Complete Independance — No assistance, performs safely." }
+            ]
+          },
                     
           {
             type: "dropdown",
@@ -2152,7 +2295,7 @@ in the final report -->
             defaultValue: 0,
           },
           {
-            type: "radiogroup",
+            type: "checkbox",
             isSuggested: SUGGEST_ALL_QUESTIONS,
             name: "HH_Pos",
             title: "What is your position in this household?",
@@ -2381,63 +2524,7 @@ in the final report -->
               }
             ]
           },
-        ]
-        },
-      {
-// ** This section is removed and the question is moved to the demographics section
-// and started with a yes/no question
-        name: "Section Ability",
-        title: "Section V:  Ability",
-        elements: [
-          
-          {
-            type: "radiogroup",
-            isSuggested: SUGGEST_ALL_QUESTIONS,
-            title: "Timing of Impairment?",
-            name: "AB_Timing",
-            colCount: 2,
-            choices: [
-// CAN THESE BE ALL IN ONE VERICAL LIST??              
-              {value: 1, text: 'Congenital'},
-              {value: 2, text: 'Acquired'},
-              // {value: 3, text: 'Able-Bodied'},
-              {value: 4, text: 'Prefer not to answer'}
-            ]
-          },
-          {
-            type: "checkbox",
-            isSuggested: SUGGEST_ALL_QUESTIONS,
-            title: "Classification of disabilities (check all that apply)?",
-            name: "AB_Class",
-            colCount: 2,
-            visibleIf: "{AB_Timing} = 1 || {AB_Timing} = 2",
-            choices: [
-              {value: 1, text: 'Mobility'},
-              {value: 2, text: 'Vision'},
-              {value: 3, text: 'Hearing'},
-              {value: 4, text: 'Cognitive function'},
-              {value: 5, text: 'Unknown'}
-            ]
-          },
-
-
-          {
-            type: "radiogroup",
-            isSuggested: SUGGEST_ALL_QUESTIONS,
-            name: "AB_Loi",
-            title: "How would you rate your ability to perform daily tasks?",
-            isRequired: false,
-            visibleIf: "{AB_Timing} = 'Congenital' || {AB_Timing} = 'Acquired'",
-            choices: [
-              { "value": 1, "text": "1 - Total Assistance — Dependent, requires full help from others." },
-              { "value": 2, "text": "2 - Maximal Assistance — Needs 75% help to complete tasks." },
-              { "value": 3, "text": "3 - Moderate Assistance — Needs 50% help to complete tasks." },
-              { "value": 4, "text": "4 - Minimal Assistance — Needs 25% help to complete tasks." },
-              { "value": 5, "text": "5 - Supervision or Setup — Requires supervision or verbal cues." },
-              { "value": 6, "text": "6 - Modified Independance — Uses assistive devices but no help needed." },
-              { "value": 7, "text": "7 - Complete Independance — No assistance, performs safely." }
-            ]
-          },
+       
 
 // ===================================
     {
